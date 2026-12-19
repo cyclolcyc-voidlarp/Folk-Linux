@@ -1,4 +1,4 @@
-#!/usr/bim/env/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 com=${1:-}
@@ -20,7 +20,7 @@ remove)
 list)
   ls $folks
   ;;
-*)
+help)
   echo "usage: $0 {install|remove} <filename>" >&2
   exit 1
   ;;
