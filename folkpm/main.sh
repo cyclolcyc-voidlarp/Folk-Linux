@@ -10,15 +10,27 @@ repo="https://raw.githubusercontent.com/cyclolcyc-voidlarp/Folk-Linux/main/folks
 
 case "$com" in
 install)
-  mkdir -p "$folks"
-  curl -fL -o "$folks/$file" "$repo/$file"
+  if [ -f $folks/$file ]; then
+    echo "This folk is already installed on your pc in $folks"
+  else
+    mkdir -p "$folks"
+    curl -fL -o "$folks/$file" "$repo/$file"
+  fi
   ;;
 remove)
-  rm -f "$folks/$file"
-  echo "$file was successfully removed!"
+  if [ ! -f "$folks/$file" ]; then
+    echo "Folk not found!"
+  else
+    rm "$folks/$file"
+    if [ ! -f "$folks/$file" ]; then
+      echo "$file was successfully removed!"
+    else
+      echo "Folk is not removed"
+    fi
+  fi
   ;;
 list)
-  ls $folks
+  ls -1 $folks
   ;;
 help)
   echo "usage: folkpm {install|remove|list} <filename>" >&2
