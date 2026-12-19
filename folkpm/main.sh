@@ -32,8 +32,9 @@ remove)
 list)
   ls -1 $folks
   ;;
-help)
-  echo "usage: folkpm {install|remove|list} <filename>" >&2
-  exit 1
+*)
+  echo "folkpm install <folkname> - downloads folk picture by name"
+  echo "folkpm remove <folkname> - removes folk picture by name"
+  echo "folkpm list - list of downloaded folk pictures"
   ;;
 esac
