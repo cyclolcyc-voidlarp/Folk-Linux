@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bim/env/bash
 set -euo pipefail
 
 com=${1:-}
