@@ -21,7 +21,7 @@ list)
   ls $folks
   ;;
 help)
-  echo "usage: $0 {install|remove} <filename>" >&2
+  echo "usage: folkpm {install|remove|list} <filename>" >&2
   exit 1
   ;;
 esac
