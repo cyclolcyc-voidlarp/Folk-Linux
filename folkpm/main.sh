@@ -13,6 +13,11 @@ fi
 
 [[ "$file" == *.jpg ]] || file="$file.jpg"
 
+if [[ "$file" == / || "$file" == "."* || "$file" == ".." ]]; then
+  echo "Invalid filename" >&2
+  exit 2
+fi
+
 case "$com" in
 install)
   if [ -f "$folks/$file" ]; then
