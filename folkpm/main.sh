@@ -7,7 +7,7 @@ repo="https://raw.githubusercontent.com/cyclolcyc-voidlarp/Folk-Linux/main/folks
 
 [[ "$file" == *.jpg ]] || file="$file.jpg"
 
-if [[ "$file" == "."* || "$file" == ".." ]]; then
+if [[ "$file" == / || "$file" == ".." ]]; then
   echo "Invalid filename" >&2
   exit 2
 fi
