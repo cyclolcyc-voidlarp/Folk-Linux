@@ -1,19 +1,13 @@
 #!/usr/bin/env bash
-set -euo pipefail
 
 com=${1:-}
 file=${2:-}
 folks="$HOME/Pictures/folks"
 repo="https://raw.githubusercontent.com/cyclolcyc-voidlarp/Folk-Linux/main/folks"
 
-if [[ -z "$file" ]]; then
-  echo "usage: folkpm {install|remove|list|help} " >&2
-  exit 2
-fi
-
 [[ "$file" == *.jpg ]] || file="$file.jpg"
 
-if [[ "$file" == / || "$file" == "."* || "$file" == ".." ]]; then
+if [[ "$file" == "."* || "$file" == ".." ]]; then
   echo "Invalid filename" >&2
   exit 2
 fi
